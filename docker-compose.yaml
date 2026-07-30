@@ -1,7 +1,6 @@
 services:
   resourcespace:
     build: .
-    container_name: resourcespace
     restart: unless-stopped
     depends_on:
       - mariadb
@@ -11,12 +10,9 @@ services:
     networks:
       - frontend
       - backend
-    ports:
-      - "80:80"
 
   mariadb:
     image: mariadb
-    container_name: mariadb
     restart: unless-stopped
     env_file:
       - db.env
