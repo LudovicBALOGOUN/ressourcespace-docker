@@ -1,33 +1,28 @@
+version: '3.8'
+
 services:
   resourcespace:
     build: .
-    restart: unless-stopped
+    container_name: resourcespace
+    restart: always
+    ports:
+      - "80" # Expose le port Apache interne pour Traefik
+    environment:
+      - SERVICE_FQDN_RESOURCESPACE
     depends_on:
       - mariadb
-    volumes:
-      - filestore:/var/www/html/filestore
-      - ./config.php:/var/www/html/include/config.php
-    networks:
-      - frontend
-      - backend
 
   mariadb:
     image: mariadb:11.4
-    restart: unless-stopped
+    container_name: mariadb
+    restart: always
     environment:
       MARIADB_ROOT_PASSWORD: ${SERVICE_PASSWORD_64_MARIADBROOT}
-      MARIADB_PASSWORD: ${SERVICE_PASSWORD_64_MARIADB}
       MARIADB_DATABASE: resourcespace
       MARIADB_USER: resourcespace_rw
+      MARIADB_PASSWORD: ${SERVICE_PASSWORD_64_MARIADB}
     volumes:
-      - mariadb:/var/lib/mysql
-    networks:
-      - backend
-
-networks:
-  frontend:
-  backend:
+      - mariadb_data:/var/lib/mysql
 
 volumes:
-  mariadb:
-  filestore:
+  mariadb_data:
