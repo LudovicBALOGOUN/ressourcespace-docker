@@ -12,10 +12,13 @@ services:
       - backend
 
   mariadb:
-    image: mariadb
+    image: mariadb:11.4
     restart: unless-stopped
-    env_file:
-      - db.env
+    environment:
+      MARIADB_ROOT_PASSWORD: ${SERVICE_PASSWORD_64_MARIADBROOT}
+      MARIADB_PASSWORD: ${SERVICE_PASSWORD_64_MARIADB}
+      MARIADB_DATABASE: resourcespace
+      MARIADB_USER: resourcespace_rw
     volumes:
       - mariadb:/var/lib/mysql
     networks:
