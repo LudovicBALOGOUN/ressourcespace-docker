@@ -61,3 +61,6 @@ RUN chmod +x /entrypoint.sh
 
 # Start both cron and Apache
 CMD ["/entrypoint.sh"]
+
+COPY config.php /var/www/html/include/config.php
+RUN chown www-data:www-data /var/www/html/include/config.php
