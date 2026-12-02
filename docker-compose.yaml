@@ -9,6 +9,11 @@ services:
       - "80" # Expose le port Apache interne pour Traefik
     environment:
       - SERVICE_FQDN_RESOURCESPACE
+      - SERVICE_PASSWORD_64_MARIADB=${SERVICE_PASSWORD_64_MARIADB}  # ⬅ ajouté
+      - RS_SCRAMBLE_KEY=${RS_SCRAMBLE_KEY}                          # ⬅ ajouté
+      - RS_API_SCRAMBLE_KEY=${RS_API_SCRAMBLE_KEY}                  # ⬅ ajouté
+    volumes:                                                        # ⬅ ajouté
+      - filestore:/var/www/html/filestore                           # ⬅ ajouté
     depends_on:
       - mariadb
 
@@ -26,3 +31,4 @@ services:
 
 volumes:
   mariadb_data:
+  filestore:                                                        # ⬅ ajouté
